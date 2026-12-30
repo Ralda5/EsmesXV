@@ -1,128 +1,485 @@
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f8f5ef" />
-    <title>XV de Esmeralda</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Italiana&family=Parisienne&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <main>
-      <section class="hero" aria-label="Presentación">
-        <div class="botanical botanical-left" aria-hidden="true"></div>
-        <div class="botanical botanical-right" aria-hidden="true"></div>
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XV de Esmeralda</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sage-soft': '#C9DCCB',
+        'sage-tint': '#DCE7DD',
+        'sage-surface': '#E6EFE6',
+        'sage-muted': '#8AA28E',
+        'beige-surface': '#F7F4ED',
+        'beige-warm': '#F5EFE3',
+        'beige-sand': '#EBE1D1',
+        'beige-text': '#F2E5CF',
+        'beige-kicker': '#E2D3BA',
+        'floral-peach': '#F4C5B4',
+        'floral-blush': '#F2C9CE',
+        'floral-blue': '#B4CADB',
+        'floral-lilac': '#D9C6E0',
+        'floral-butter': '#F3DFB0',
+        'light-primary': '#4E6659',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#3F5449',
+        'light-on-primary-container': '#F2E5CF',
+        'light-secondary': '#4E6659',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE7DD',
+        'light-on-secondary-container': '#1E382B',
+        'light-tertiary': '#5B3B36',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#EBE1D1',
+        'light-on-tertiary-container': '#3B2824',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F4ED',
+        'light-on-background': '#1E2A23',
+        'light-surface': '#F7F4ED',
+        'light-surface-dim': '#EBE1D1',
+        'light-surface-bright': '#FDFBF7',
+        'light-surface-container-lowest': '#FDFBF7',
+        'light-surface-container-low': '#F5EFE3',
+        'light-surface-container': '#EBE1D1',
+        'light-surface-container-high': '#E6EFE6',
+        'light-surface-container-highest': '#DCE7DD',
+        'light-on-surface': '#1E2A23',
+        'light-surface-variant': '#DCE7DD',
+        'light-on-surface-variant': '#3D4F45',
+        'light-outline': '#5E7166',
+        'light-outline-variant': '#C9D6CA',
+        'light-inverse-surface': '#4E6659',
+        'light-inverse-on-surface': '#F2E5CF',
+        'light-inverse-primary': '#C9DCCB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bodoni Moda"', 'sans-serif'],
+        'headline': ['"Bodoni Moda"', 'sans-serif'],
+        'script': ['"Great Vibes"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-hero': ['80px', { lineHeight: '84px', letterSpacing: '6px', fontWeight: '600' }],
+        'display-hero-mobile': ['32px', { lineHeight: '36px', letterSpacing: '4px', fontWeight: '600' }],
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '1px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'script-lg': ['42px', { lineHeight: '52px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'script-lg-mobile': ['32px', { lineHeight: '42px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'script-md': ['30px', { lineHeight: '38px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '2.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .hero-numeral-xv-desktop {
+      font-family: "Bodoni Moda", serif;
+      font-size: 148px;
+      line-height: 0.9;
+      font-weight: 700;
+      letter-spacing: 6px;
+      -webkit-text-stroke: 1.5px currentColor;
+      user-select: none;
+    }
+    @media (min-width: 768px) {
+      .hero-numeral-xv-desktop {
+        font-size: 230px;
+        letter-spacing: 12px;
+        -webkit-text-stroke: 2px currentColor;
+      }
+    }
+    .marco-rect-1-window {
+      top: 11.8%; bottom: 11.8%; left: 14.8%; right: 14.8%;
+    }
+    .marco-arch-2-window {
+      top: 14.5%; bottom: 14.5%; left: 17.5%; right: 17.5%;
+      border-top-left-radius: 9999px; border-top-right-radius: 9999px;
+      border-bottom-left-radius: 24px; border-bottom-right-radius: 24px;
+    }
+    .marco-rect-3-window {
+      top: 12.2%; bottom: 12.2%; left: 15.2%; right: 15.2%;
+    }
+  </style>
+</head>
+<body class="bg-beige-surface text-light-on-surface antialiased">
+  <div class="relative min-h-[1024px] w-full bg-beige-surface overflow-x-hidden flex flex-col" >
 
-        <div class="hero-content">
-          <p class="eyebrow">MIS XV AÑOS</p>
-          <h1>Esmeralda</h1>
-          <p class="date">04 <span>/</span> 03 <span>/</span> 27</p>
-          <p class="countdown-label">Cada vez más cerca</p>
+    <!-- Banda 1: Guirnalda superior + Hero + Cuenta regresiva (Beige cálido) -->
+    <div class="relative bg-beige-surface flex flex-col">
+      <!-- Guirnalda floral superior colgando a todo lo ancho -->
+      <div class="w-full pointer-events-none select-none" aria-hidden="true">
+        <img src="images/image_1.png" alt class="w-full h-44 md:h-64 object-cover object-top mix-blend-multiply">
+      </div>
 
-          <div class="countdown" aria-label="Cuenta regresiva">
-            <div class="countdown-item">
-              <strong id="days">0</strong>
-              <span>DÍAS</span>
+      <!-- Arreglos florales laterales sutiles en los costados de monitor -->
+      <div class="hidden lg:block absolute left-0 top-72 w-56 pointer-events-none select-none" aria-hidden="true">
+        <img src="images/image_2.png" alt class="w-full h-auto object-contain mix-blend-multiply">
+      </div>
+      <div class="hidden lg:block absolute right-0 top-72 w-56 pointer-events-none select-none" aria-hidden="true">
+        <img src="images/image_2.png" alt class="w-full h-auto object-contain mix-blend-multiply -scale-x-100">
+      </div>
+
+      <section class="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center text-center gap-gutter-lg md:gap-gutter-xl px-gutter-lg md:px-gutter-xl pt-gutter-sm pb-section-sm md:pb-section-lg">
+        <span class="font-label text-label-lg text-light-primary uppercase" data-design-text-token="label-lg">MIS XV AÑOS</span>
+
+        <!-- Hero: "XV" grande en verde salvia visible detrás de "ESME" en verde bosque -->
+        <div class="relative flex flex-col items-center justify-center py-gutter-xl w-full">
+          <span aria-hidden="true" class="hero-numeral-xv-desktop text-sage-muted/45 pointer-events-none">XV</span>
+          <div class="absolute inset-0 flex flex-col items-center justify-center gap-gutter-md">
+            <h1 class="font-display text-[46px] leading-[1.05] tracking-[6px] md:text-display-hero text-light-primary uppercase" data-design-text-token="display-hero">ESME</h1>
+            <p class="font-label text-label-lg text-light-primary tabular-nums" data-design-text-token="label-lg">03/ABR/27</p>
+          </div>
+        </div>
+
+        <!-- Subtítulo cursiva y cuenta regresiva -->
+        <div class="flex flex-col items-center gap-gutter-lg w-full max-w-2xl">
+          <p class="font-script text-script-lg-mobile md:text-script-lg text-light-primary" data-design-text-token="script-lg">Cada vez más cerca</p>
+
+          <div class="grid grid-cols-4 gap-gutter-md w-full">
+            <div class="flex flex-col items-center justify-center py-gutter-md px-gutter-xs md:py-gutter-lg md:px-gutter-md rounded-md md:rounded-lg bg-light-surface-container-lowest border border-light-primary/25 shadow-sm">
+              <span id="cd-dias" class="font-headline text-headline-lg-mobile md:text-display-lg text-light-primary tabular-nums" data-design-text-token="display-lg">94</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">DÍAS</span>
             </div>
-            <div class="countdown-item">
-              <strong id="hours">00</strong>
-              <span>HORAS</span>
+            <div class="flex flex-col items-center justify-center py-gutter-md px-gutter-xs md:py-gutter-lg md:px-gutter-md rounded-md md:rounded-lg bg-light-surface-container-lowest border border-light-primary/25 shadow-sm">
+              <span id="cd-horas" class="font-headline text-headline-lg-mobile md:text-display-lg text-light-primary tabular-nums" data-design-text-token="display-lg">05</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">HORAS</span>
             </div>
-            <div class="countdown-item">
-              <strong id="minutes">00</strong>
-              <span>MINUTOS</span>
+            <div class="flex flex-col items-center justify-center py-gutter-md px-gutter-xs md:py-gutter-lg md:px-gutter-md rounded-md md:rounded-lg bg-light-surface-container-lowest border border-light-primary/25 shadow-sm">
+              <span id="cd-minutos" class="font-headline text-headline-lg-mobile md:text-display-lg text-light-primary tabular-nums" data-design-text-token="display-lg">21</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">MINUTOS</span>
             </div>
-            <div class="countdown-item">
-              <strong id="seconds">00</strong>
-              <span>SEGUNDOS</span>
+            <div class="flex flex-col items-center justify-center py-gutter-md px-gutter-xs md:py-gutter-lg md:px-gutter-md rounded-md md:rounded-lg bg-light-surface-container-lowest border border-light-primary/25 shadow-sm">
+              <span id="cd-segundos" class="font-headline text-headline-lg-mobile md:text-display-lg text-light-primary tabular-nums" data-design-text-token="display-lg">16</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">SEGUNDOS</span>
             </div>
           </div>
         </div>
       </section>
+    </div>
 
-      <section class="events" aria-labelledby="events-title">
-        <h2 id="events-title" class="sr-only">Eventos</h2>
-        <article class="event-card">
-          <div class="event-icon" aria-hidden="true">
-            <svg viewBox="0 0 64 64">
-              <path d="M32 9v46M19 19h26M23 19c0 8-4 13-9 16M41 19c0 8 4 13 9 16M23 19c0 8 4 13 9 16M41 19c0 8-4 13-9 16" />
-              <path d="M13 35c7 0 12 5 12 12M51 35c-7 0-12 5-12 12" />
-            </svg>
-          </div>
-          <p class="event-kicker">CEREMONIA</p>
-          <h3>Misa</h3>
-          <time datetime="2027-04-03T15:30">3:30 pm</time>
-          <p class="venue">Parroquia de Nuestra Señora de la Esperanza</p>
-          <address>C. Alejandría 2, Fracc. Misión de Santa Sofía,<br />76908 San José de los Olvera, Qro.</address>
-          <a class="map-button" href="https://www.google.com/maps/search/?api=1&query=Parroquia+de+Nuestra+Se%C3%B1ora+de+la+Esperanza%2C+C.+Alejandr%C3%ADa+2%2C+Fracc.+Misi%C3%B3n+de+Santa+Sof%C3%ADa%2C+76908+San+Jos%C3%A9+de+los+Olvera%2C+Qro." target="_blank" rel="noopener noreferrer">Ver mapa</a>
-        </article>
-
-        <article class="event-card">
-          <div class="event-icon" aria-hidden="true">
-            <svg viewBox="0 0 64 64">
-              <path d="M32 9c-8 8-12 16-12 24 0 9 5 15 12 15s12-6 12-15c0-8-4-16-12-24Z" />
-              <path d="M32 48v7M24 55h16M20 40c5 1 9 5 12 8M44 40c-5 1-9 5-12 8" />
-            </svg>
-          </div>
-          <p class="event-kicker">CELEBRACIÓN</p>
-          <h3>Fiesta</h3>
-          <time datetime="2027-04-03T18:30">6:30 pm</time>
-          <p class="venue">El Jardín de Frida</p>
-          <address>Cedro, Camino a los Olvera 910,<br />76900 Los Olvera, Qro.</address>
-          <a class="map-button" href="https://www.google.com/maps/search/?api=1&query=El+Jard%C3%ADn+de+Frida%2C+Cedro%2C+Camino+a+los+Olvera+910%2C+76900+Los+Olvera%2C+Qro." target="_blank" rel="noopener noreferrer">Ver mapa</a>
-        </article>
-      </section>
-
-      <section class="details">
-        <div class="detail-block">
-          <p class="section-kicker">DETALLES</p>
-          <h2>Código de vestimenta</h2>
-          <p class="dress-code">Formal de jardín</p>
-          <p class="green-note">El color verde está reservado para la quinceañera.</p>
-        </div>
-
-        <div class="detail-block gifts">
-          <p class="section-kicker">TU PRESENCIA ES MI MEJOR REGALO</p>
-          <h2>Mesa de regalos</h2>
-          <p class="store">Liverpool</p>
-          <p>Número de evento</p>
-          <button class="event-number" type="button" id="copy-number" aria-label="Copiar número de evento">
-            <span id="event-number-text">60060073</span>
-            <span class="copy-label">COPIAR</span>
-          </button>
-        </div>
-      </section>
-
-      <section class="family">
-        <div class="family-column">
-          <p class="section-kicker">MIS PAPÁS</p>
-          <p class="name">Martín R. y Carmen L.</p>
-        </div>
-        <div class="family-column">
-          <p class="section-kicker">MIS PADRINOS</p>
-          <div class="godparents">
-            <span>Noe Moisés</span>
-            <span>P.</span>
-            <span>Lilia</span>
-            <span>R.</span>
-            <span>Mercedes</span>
-            <span>R.</span>
-            <span>Luis Miguel</span>
-            <span>R.</span>
+    <!-- Banda 2: Galería de 3 fotos con marcos florales completos (Verde claro suave) -->
+    <section class="w-full bg-sage-surface py-section-sm px-gutter-lg md:py-section-lg md:px-gutter-xl">
+      <div class="w-full max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 items-center gap-gutter-xl py-gutter-sm md:py-gutter-lg">
+        <!-- Marco Foto 1: Bebé -->
+        <div class="relative w-full max-w-xs md:max-w-none mx-auto aspect-[3/4]">
+          <img src="images/marco_1.png" alt="Flores en acuarela alrededor de Foto 1" class="relative z-0 w-full h-full object-contain mix-blend-multiply pointer-events-none select-none">
+          <div class="marco-rect-1-window absolute z-10 overflow-hidden bg-beige-warm border border-light-primary/35 shadow-md rounded-xl">
+            <img src="images/image_3.png" alt="Esmeralda bebé" class="w-full h-full object-cover object-center">
           </div>
         </div>
-      </section>
 
-      <footer>
-        <p>Gracias por acompañarme en un día tan especial para mí.<br />Tu presencia lo hace aún más bonito.</p>
-        <p class="signature">Esmeralda</p>
+        <!-- Marco Foto 2 (arco floral central, ligeramente elevado para protagonismo): Vestido verde -->
+        <div class="relative md:-top-3 w-full max-w-xs md:max-w-none mx-auto aspect-[3/4]">
+          <img src="images/image_4.png" alt="Flores en acuarela alrededor de Foto 2" class="relative z-0 w-full h-full object-contain mix-blend-multiply pointer-events-none select-none">
+          <div class="marco-arch-2-window absolute z-10 overflow-hidden bg-beige-warm border border-light-primary/35 shadow-md rounded-b-xl">
+            <img src="images/image_5.png" alt="Esmeralda con vestido verde" class="w-full h-full object-cover object-top">
+          </div>
+        </div>
+
+        <!-- Marco Foto 3: Niña sentada -->
+        <div class="relative w-full max-w-xs md:max-w-none mx-auto aspect-[3/4]">
+          <img src="images/image_6.png" alt="Flores en acuarela alrededor de Foto 3" class="relative z-0 w-full h-full object-contain mix-blend-multiply pointer-events-none select-none">
+          <div class="marco-rect-3-window absolute z-10 overflow-hidden bg-beige-warm border border-light-primary/35 shadow-md rounded-xl">
+            <img src="images/image_7.png" alt="Esmeralda niña sentada" class="w-full h-full object-cover object-center">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banda 3: Ceremonia y Celebración (Beige cálido) -->
+    <section class="w-full bg-beige-warm py-section-sm px-gutter-lg md:py-section-lg md:px-gutter-xl">
+      <div class="w-full max-w-4xl mx-auto flex flex-col gap-gutter-xl">
+        <!-- Separador floral en acuarela -->
+        <div class="w-full flex justify-center pointer-events-none select-none" aria-hidden="true">
+          <img src="images/image_8.png" alt class="w-full max-w-md h-28 object-contain mix-blend-multiply">
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 items-stretch gap-gutter-lg md:gap-gutter-xl">
+          <!-- Ceremonia -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative h-full overflow-hidden rounded-xl bg-light-surface-container-lowest border border-light-primary/20 shadow-md p-gutter-xl">
+            <img src="images/image_2.png" alt aria-hidden="true" class="absolute top-0 left-0 w-40 h-auto object-contain opacity-25 mix-blend-multiply pointer-events-none select-none">
+            <img src="images/image_9.png" alt aria-hidden="true" class="absolute bottom-0 inset-x-0 w-full h-24 object-cover object-bottom opacity-25 mix-blend-multiply pointer-events-none select-none">
+            <div class="relative z-10 h-full flex flex-col items-center justify-between text-center gap-gutter-md">
+              <header class="flex flex-col items-center gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-secondary uppercase" data-design-text-token="label-sm">CEREMONIA</span>
+                <h2 class="font-headline text-headline-lg text-light-primary" data-design-text-token="headline-lg">Misa</h2>
+              </header>
+              <div class="flex flex-col items-center gap-gutter-sm">
+                <p class="font-title text-title-lg text-light-primary tabular-nums" data-design-text-token="title-lg">3:30 pm</p>
+                <p class="font-body text-body-lg text-light-on-surface text-balance" data-design-text-token="body-lg">Parroquia de Nuestra Señora de la Esperanza</p>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">C. Alejandría 2, Fracc. Misión de Santa Sofía, 76908 San José de los Olvera, Qro.</p>
+              </div>
+              <footer class="pt-gutter-sm">
+                <!-- COMPONENT: button-with-icon -->
+                <a href="https://maps.google.com/?q=Parroquia+de+Nuestra+Se%C3%B1ora+de+la+Esperanza+San+Jos%C3%A9+de+los+Olvera+Qro" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">location_on</span>
+                  <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">Ver mapa</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Celebración -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative h-full overflow-hidden rounded-xl bg-light-surface-container-lowest border border-light-primary/20 shadow-md p-gutter-xl">
+            <img src="images/image_2.png" alt aria-hidden="true" class="absolute top-0 right-0 w-36 h-auto object-contain opacity-20 mix-blend-multiply -scale-x-100 pointer-events-none select-none">
+            <div class="relative z-10 h-full flex flex-col items-center justify-between text-center gap-gutter-md">
+              <header class="flex flex-col items-center gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-secondary uppercase" data-design-text-token="label-sm">CELEBRACIÓN</span>
+                <h2 class="font-headline text-headline-lg text-light-primary" data-design-text-token="headline-lg">Fiesta</h2>
+              </header>
+              <div class="flex flex-col items-center gap-gutter-sm">
+                <p class="font-title text-title-lg text-light-primary tabular-nums" data-design-text-token="title-lg">6:30 pm</p>
+                <p class="font-body text-body-lg text-light-on-surface text-balance" data-design-text-token="body-lg">El Jardín de Frida</p>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Cedro, Camino a los Olvera 910, 76900 Los Olvera, Qro.</p>
+              </div>
+              <footer class="pt-gutter-sm">
+                <!-- COMPONENT: button-with-icon -->
+                <a href="https://maps.google.com/?q=El+Jard%C3%ADn+de+Frida+Los+Olvera+Qro" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">location_on</span>
+                  <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">Ver mapa</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banda 4: Detalles (Verde claro suave) -->
+    <section class="w-full bg-sage-surface py-section-sm px-gutter-lg md:py-section-lg md:px-gutter-xl">
+      <div class="w-full max-w-4xl mx-auto flex flex-col gap-gutter-xl">
+        <!-- Separador floral en acuarela -->
+        <div class="w-full flex justify-center pointer-events-none select-none" aria-hidden="true">
+          <img src="images/image_8.png" alt class="w-full max-w-md h-28 object-contain mix-blend-multiply">
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 items-stretch gap-gutter-lg md:gap-gutter-xl">
+          <!-- Código de vestimenta -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="relative h-full overflow-hidden rounded-xl bg-light-surface-container-lowest border border-light-primary/20 shadow-md p-gutter-xl">
+            <img src="images/image_2.png" alt aria-hidden="true" class="absolute bottom-0 left-0 w-36 h-auto object-contain opacity-20 mix-blend-multiply -scale-y-100 pointer-events-none select-none">
+            <div class="relative z-10 h-full flex flex-col items-center justify-center text-center gap-gutter-md">
+              <header class="flex flex-col items-center gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-secondary uppercase" data-design-text-token="label-sm">DETALLES</span>
+                <h2 class="font-headline text-headline-lg text-light-primary" data-design-text-token="headline-lg">Código de vestimenta</h2>
+              </header>
+              <div class="flex flex-col items-center gap-gutter-sm">
+                <p class="font-script text-script-lg-mobile md:text-script-lg text-light-primary" data-design-text-token="script-lg">Formal de jardín</p>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">El color verde está reservado para la quinceañera.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Mesa de regalos -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative h-full overflow-hidden rounded-xl bg-light-surface-container-lowest border border-light-primary/20 shadow-md p-gutter-xl">
+            <img src="images/image_1.png" alt aria-hidden="true" class="absolute top-0 inset-x-0 w-full h-20 object-cover object-top opacity-25 mix-blend-multiply pointer-events-none select-none">
+            <img src="images/image_2.png" alt aria-hidden="true" class="absolute bottom-0 right-0 w-36 h-auto object-contain opacity-25 mix-blend-multiply -scale-x-100 -scale-y-100 pointer-events-none select-none">
+            <div class="relative z-10 h-full flex flex-col items-center justify-between text-center gap-gutter-md">
+              <header class="flex flex-col items-center gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-secondary uppercase text-balance" data-design-text-token="label-sm">TU PRESENCIA ES MI MEJOR REGALO</span>
+                <h2 class="font-headline text-headline-lg text-light-primary" data-design-text-token="headline-lg">Mesa de regalos</h2>
+              </header>
+              <div class="flex flex-col items-center gap-gutter-xs">
+                <p class="font-title text-title-lg text-light-primary" data-design-text-token="title-lg">Liverpool</p>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Número de evento</span>
+              </div>
+              <footer class="pt-gutter-xs w-full flex justify-center">
+                <div class="inline-flex items-center gap-gutter-md pl-gutter-lg pr-gutter-xs py-gutter-xs rounded-full bg-beige-warm border border-light-primary/30">
+                  <span class="font-title text-title-lg text-light-primary tabular-nums" data-design-text-token="title-lg">60060073</span>
+                  <!-- COMPONENT: button-primary -->
+                  <button type="button" onclick="copiarNumeroEvento(&#39;60060073&#39;)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+                    <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">COPIAR</span>
+                  </button>
+                </div>
+              </footer>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banda 5: Franja protagonista en verde eucalipto suave (#4E6659) — Familia -->
+    <section class="w-full bg-light-primary text-beige-text py-section-sm px-gutter-lg md:py-section-lg md:px-gutter-xl">
+      <div class="w-full max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 items-start gap-gutter-xl text-center">
+        <div class="flex flex-col items-center gap-gutter-md">
+          <span class="font-label text-label-sm text-beige-text uppercase" data-design-text-token="label-sm">MIS PAPÁS</span>
+          <div class="flex flex-col items-center gap-gutter-xs">
+            <p class="font-headline text-headline-md text-beige-text" data-design-text-token="headline-md">Martín Rodríguez Bocanegra</p>
+            <p class="font-headline text-headline-md text-beige-text" data-design-text-token="headline-md">Carmen Lugo García</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-center gap-gutter-md">
+          <span class="font-label text-label-sm text-beige-text uppercase" data-design-text-token="label-sm">MIS PADRINOS</span>
+          <ul class="flex flex-col items-center gap-gutter-xs">
+            <li class="font-headline text-headline-md text-beige-text" data-design-text-token="headline-md">Noe Moisés P.</li>
+            <li class="font-headline text-headline-md text-beige-text" data-design-text-token="headline-md">Lilia R.</li>
+            <li class="font-headline text-headline-md text-beige-text" data-design-text-token="headline-md">Mercedes R.</li>
+            <li class="font-headline text-headline-md text-beige-text" data-design-text-token="headline-md">Luis Miguel R.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banda 6: Mensaje final + Jardín floral inferior (Beige cálido) -->
+    <div class="relative bg-beige-surface flex flex-col overflow-hidden">
+      <!-- Arreglos florales laterales sutiles en los costados inferiores -->
+      <div class="hidden lg:block absolute left-0 top-6 w-52 pointer-events-none select-none" aria-hidden="true">
+        <img src="images/image_2.png" alt class="w-full h-auto object-contain mix-blend-multiply -scale-y-100">
+      </div>
+      <div class="hidden lg:block absolute right-0 top-6 w-52 pointer-events-none select-none" aria-hidden="true">
+        <img src="images/image_2.png" alt class="w-full h-auto object-contain mix-blend-multiply -scale-x-100 -scale-y-100">
+      </div>
+
+      <footer class="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center text-center gap-gutter-md px-gutter-xl pt-section-lg pb-gutter-lg">
+        <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+          Gracias por acompañarme en un día tan especial para mí. Tu presencia lo hace aún más bonito.
+        </p>
+        <p class="font-script text-script-lg-mobile md:text-script-lg text-light-primary" data-design-text-token="script-lg">Esmeralda</p>
       </footer>
-    </main>
 
-    <div class="toast" id="toast" role="status" aria-live="polite">Número copiado</div>
-    <script src="script.js"></script>
-  </body>
-</html>
+      <!-- Jardín floral inferior creciendo desde abajo a todo lo ancho -->
+      <div class="w-full pointer-events-none select-none mt-auto" aria-hidden="true">
+        <img src="images/image_9.png" alt class="w-full h-64 object-cover object-bottom mix-blend-multiply">
+      </div>
+    </div>
+
+    <!-- Aviso flotante discreto al copiar -->
+    <div id="copy-toast" role="status" aria-live="polite" hidden class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary shadow-md">
+      <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Número copiado</span>
+    </div>
+
+  </div>
+
+  <script>
+    function copiarNumeroEvento(numero) {
+      function fallbackCopy(texto) {
+        try {
+          var temp = document.createElement('textarea');
+          temp.value = texto;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'fixed';
+          temp.style.top = '-9999px';
+          temp.style.left = '-9999px';
+          document.body.appendChild(temp);
+          temp.select();
+          temp.setSelectionRange(0, texto.length);
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+        } catch (e) {}
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(numero).catch(function () {
+          fallbackCopy(numero);
+        });
+      } else {
+        fallbackCopy(numero);
+      }
+
+      var toast = document.getElementById('copy-toast');
+      if (!toast) return;
+      toast.hidden = false;
+      clearTimeout(window.__copyToastTimer);
+      window.__copyToastTimer = setTimeout(function () {
+        toast.hidden = true;
+      }, 2200);
+    }
+
+    (function iniciarCuentaRegresiva() {
+      var objetivo = new Date('2027-04-03T15:30:00-06:00').getTime();
+      var elDias = document.getElementById('cd-dias');
+      var elHoras = document.getElementById('cd-horas');
+      var elMinutos = document.getElementById('cd-minutos');
+      var elSegundos = document.getElementById('cd-segundos');
+      if (!elDias || !elHoras || !elMinutos || !elSegundos) return;
+
+      function pad(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function actualizar() {
+        var ahora = Date.now();
+        var diff = Math.max(0, objetivo - ahora);
+        var totalSeg = Math.floor(diff / 1000);
+        var dias = Math.floor(totalSeg / 86400);
+        var horas = Math.floor((totalSeg % 86400) / 3600);
+        var minutos = Math.floor((totalSeg % 3600) / 60);
+        var segundos = totalSeg % 60;
+
+        elDias.textContent = String(dias);
+        elHoras.textContent = pad(horas);
+        elMinutos.textContent = pad(minutos);
+        elSegundos.textContent = pad(segundos);
+      }
+
+      actualizar();
+      setInterval(actualizar, 1000);
+    })();
+  </script>
+
+
+</body></html>
